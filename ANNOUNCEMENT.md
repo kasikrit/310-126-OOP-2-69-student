@@ -1,6 +1,33 @@
 # ประกาศกติกาการใช้ AI และการส่งงาน วิชา 310-126 OOP (ภาคการศึกษา 2/69)
 
 
+## ประกาศเพิ่มเติม 29 พ.ย. 2569: วิธีบันทึก `ai-log/` ให้ง่ายและได้คะแนนเต็ม (ใช้ตั้งแต่ Assignment 1)
+
+จากการตรวจ Lab 0 พบปัญหาการบันทึกบทสนทนากับ AI ซ้ำหลายคน ทำให้ข้อ tutor prompt / log (10 คะแนน) ได้ไม่เกินครึ่งหรือได้ 0
+
+1. **ส่งเป็น PDF:** PDF ส่วนใหญ่เป็นภาพ ค้นข้อความไม่ได้ รับเฉพาะ `.md` หรือ `.txt`
+2. **สั่ง AI ให้ export แล้ว AI สรุปเอง:** บางไฟล์ไม่มี tutor prompt หรือมีแต่คำสรุปของ AI แทนบทสนทนาจริง
+3. **ไฟล์ผิดที่หรือไม่มีไฟล์:** บางคนใส่ในโฟลเดอร์ซ้อน `ai-log/ai-log/` หรือมีแค่ `README.md` ไม่มีบทสนทนา บางไฟล์คัดลอกจากหน้าเว็บโดยไม่รู้ว่าข้อความไหนเป็นของใคร
+4. **tutor prompt ถูกย่อหรือแนบเป็นไฟล์:** ถ้าตั้งค่าไว้ใน Gem / Project หน้าแชตอาจแสดงแค่ 2 บรรทัดแรก และไฟล์แนบไม่ปรากฏใน log ต้อง **วาง tutor prompt ทั้งกล่องเป็นข้อความแรกของแชต** ทุกครั้ง
+
+**วิธีใหม่ (3 ขั้น):**
+1. คุยกับ AI เสร็จแล้ว วางข้อความนี้เป็นข้อความสุดท้ายของแชต (ไม่จัดระดับ ไม่มีผลต่อคะแนนระดับคำถาม)
+
+   ```text
+   Export our whole conversation as ONE Markdown code block, word for word.
+   1. Start the code block with four backticks (````) so code inside it does not break it.
+   2. Start from my very first message (the tutor prompt) and end with the message just before this one.
+   3. Put "## Me" before each of my messages and "## AI" before each of your replies, in order.
+   4. Copy the text exactly: do not summarize, shorten, translate, fix, or skip anything,
+      including code, error messages, and your refusals. Do not add comments of your own.
+   5. If it is too long for one reply, split it into Part 1, Part 2, ... and wait until I type "next".
+   ```
+
+2. กดปุ่ม **Copy** ของ code block ที่ AI ตอบ แล้วใน VS Code คลิกขวาที่โฟลเดอร์ `ai-log` ของงาน → New File → ตั้งชื่อเช่น `gemini-2026-12-05.md` → วางแล้วบันทึก (ไฟล์อยู่ใน `<งาน>/ai-log/` ตรง ๆ แชตละ 1 ไฟล์)
+3. **ตรวจ 3 ข้อก่อน commit:** (1) ข้อความแรกเป็น tutor prompt ครบทั้งกล่อง (2) จำนวน `## Me` เท่ากับจำนวนข้อความที่พิมพ์จริง (3) ข้อความสุดท้ายตรงกับหน้าแชต ถ้าไม่ตรง ให้ใช้วิธีสำรอง (Ctrl+A คัดลอกทั้งหน้าแชต หรือ Gemini: Export to Docs → Download เป็น Markdown)
+
+รายละเอียดและวิธีสำรองอยู่ในหัวข้อ "วิธี export บทสนทนา" ของ [AI-tutor-prompt.md](https://github.com/kasikrit/310-126-OOP-2-69-student/blob/main/AI-tutor-prompt.md) `_template/` ใน repo ของนักศึกษาเป็นสำเนาตอนสร้าง repo ดังนั้น `ai-log/README.md` ในโฟลเดอร์งาน (ทั้งที่สร้างแล้วและที่จะสร้างด้วย `java NewTask`) ยังเป็นฉบับเดิม ให้ใช้วิธีใหม่ตามประกาศนี้ ไม่ต้องแก้ไฟล์ README
+
 ## ประกาศเพิ่มเติม 28 พ.ย. 2569: `git pull` ก่อนแก้งานทุกครั้ง (มีผลตรวจ Lab 0 ใน repo แล้ว)
 
 TA ส่งผลตรวจ Lab 0 เป็นไฟล์ **`FEEDBACK.md`** เข้า repo `310-126-oop` ของนักศึกษาแล้ว (อยู่ใน `Lab0/FEEDBACK.md` หรือที่ root ของ repo ถ้ายังไม่ได้ย้ายงานเข้า `Lab0/`) ไฟล์นี้ถูก commit บน GitHub แต่ยังไม่อยู่ในเครื่องของนักศึกษา
